@@ -1,25 +1,23 @@
 export const experience = [
   {
     role: "Full-Stack Developer",
-    company: "Blih Marketing and Communications PLC",
-    year: "Jun 2025 - Present",
+    company: "Blih Marketing & Communications PLC",
+    year: "Jun 2026 - Present",
     details: [
-      "Building and maintaining production web applications using Next.js, React, TypeScript, Node.js, and modern backend technologies.",
-      "Developing responsive user interfaces and implementing the supporting APIs and backend functionality.",
-      "Designing and developing scalable frontend architectures with reusable components and maintainable code.",
-      "Integrating frontend applications with backend services, APIs, databases, and third-party services.",
-      "Implementing state management, form handling, authentication, and other core application functionality.",
+      "Translate product requirements into implementation tasks and contribute across UI/UX, full-stack development, testing, and deployment.",
+      "Build and maintain responsive React and Next.js interfaces, reusable components, Node.js REST APIs, and PostgreSQL-backed application features.",
+      "Validate user flows and API behavior, troubleshoot defects, and support deployment and DevOps workflows.",
     ],
   },
   {
     role: "Frontend Developer",
     company: "Metnee Systems PLC",
-    year: "Feb 2025 - Jun 2025",
+    year: "Feb 2025 - Jun 2026",
     details: [
-      "Co-developed and deployed responsive web applications for international clients in Ethiopia and South Korea.",
-      "Built pixel-perfect user interfaces from Figma designs with strong attention to detail, ensuring consistency across modern browsers and devices.",
-      "Implemented state management using Redux Toolkit and Zustand, along with secure RESTful API integration using JWT authentication.",
-      "Developed and maintained multilingual interfaces supporting both English and Korean while creating reusable React and TypeScript components.",
+      "Developed frontend features for web applications serving international clients, including teams in South Korea.",
+      "Implemented responsive React and TypeScript interfaces from Figma designs and integrated them with REST APIs.",
+      "Built reusable components and application state flows, working with JWT-authenticated APIs and state management tools including Redux Toolkit and Zustand.",
+      "Contributed to multilingual interfaces supporting English and Korean across client projects.",
     ],
   },
   {
@@ -27,9 +25,9 @@ export const experience = [
     company: "Metnee Systems PLC",
     year: "Sep 2024 - Jan 2025",
     details: [
-      "Built administrative dashboards with filtering, sorting, and pagination for efficient data management.",
-      "Improved application accessibility following WCAG guidelines and enhanced SEO best practices.",
-      "Collaborated with the development team to refine UI/UX and migrate legacy pages to modern React architecture.",
+      "Developed Sheqlee, a web-based recruitment platform, contributing to its user-facing features and overall frontend experience.",
+      "Built responsive, reusable React interfaces and connected application screens to backend services.",
+      "Refined layouts and interactions to make job-seeking and recruitment workflows clear and easy to use.",
     ],
   },
 ];

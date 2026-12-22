@@ -1,29 +1,103 @@
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { gsap } from "../../lib/gsap";
 
 export default function SectionHeader({ subtitle, title, description, align = "center" }) {
-  const alignClass = align === "center" ? "text-center" : "text-left";
+  const containerRef = useRef(null);
+  const subtitleRef = useRef(null);
+  const titleRef = useRef(null);
+  const descRef = useRef(null);
+  const lineRef = useRef(null);
+
+  const alignClass = align === "center" ? "text-center items-center" : "text-left items-start";
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) return;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+      });
+
+      if (subtitleRef.current) {
+        tl.fromTo(
+          subtitleRef.current,
+          { opacity: 0, filter: "blur(8px)", y: 20 },
+          { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.65, ease: "power2.out" }
+        );
+      }
+
+      if (titleRef.current) {
+        tl.fromTo(
+          titleRef.current,
+          { opacity: 0, filter: "blur(8px)", y: 20 },
+          { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.65, ease: "power2.out" },
+          "-=0.2"
+        );
+      }
+
+      if (lineRef.current) {
+        tl.fromTo(
+          lineRef.current,
+          { width: 0, opacity: 0 },
+          { width: align === "center" ? "64px" : "48px", opacity: 1, duration: 0.5, ease: "power2.out" },
+          "-=0.3"
+        );
+      }
+
+      if (descRef.current) {
+        tl.fromTo(
+          descRef.current,
+          { opacity: 0, filter: "blur(8px)", y: 20 },
+          { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.65, ease: "power2.out" },
+          "-=0.2"
+        );
+      }
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [align]);
 
   return (
-    <motion.div
-      className={`${alignClass} mb-10 sm:mb-14 lg:mb-16 2xl:mb-20 max-w-3xl 2xl:max-w-4xl mx-auto px-2 sm:px-0`}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
+    <div
+      ref={containerRef}
+      className={`flex flex-col ${alignClass} mb-12 sm:mb-16 lg:mb-20 2xl:mb-24 max-w-3xl 2xl:max-w-4xl mx-auto px-2 sm:px-0`}
     >
       {subtitle && (
-        <p className="text-[11px] sm:text-xs 2xl:text-sm uppercase tracking-[0.2em] mb-2.5 sm:mb-3.5 font-bold text-indigo-500 dark:text-indigo-400">
-          {subtitle}
-        </p>
+        <div
+          ref={subtitleRef}
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-[10px] sm:text-xs 2xl:text-sm uppercase tracking-[0.18em] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 mb-4 border border-blue-200/70 dark:border-blue-900/70"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse" />
+          <span>{subtitle}</span>
+        </div>
       )}
-      <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-extrabold mb-3 sm:mb-4 2xl:mb-5 text-slate-900 dark:text-white tracking-tight leading-tight">
+
+      <h2
+        ref={titleRef}
+        className="text-2xl xs:text-3xl sm:text-4xl lg:text-[2.75rem] 2xl:text-5xl font-extrabold text-slate-950 dark:text-slate-50 tracking-tight leading-[1.12]"
+      >
         {title}
       </h2>
+
+      {/* Glowing Divider Line */}
+      <div
+        ref={lineRef}
+        className="h-0.5 w-12 rounded-full bg-blue-600 dark:bg-blue-400 my-4"
+      />
+
       {description && (
-        <p className="text-xs sm:text-sm md:text-base 2xl:text-lg leading-relaxed font-medium text-slate-500 dark:text-slate-400 max-w-2xl 2xl:max-w-3xl mx-auto">
+        <p
+          ref={descRef}
+          className="text-sm sm:text-base 2xl:text-lg leading-relaxed font-normal text-slate-600 dark:text-slate-400 max-w-2xl 2xl:max-w-3xl"
+        >
           {description}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }
