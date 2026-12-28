@@ -36,13 +36,13 @@ export default function Experience() {
         if (!card) return;
         gsap.fromTo(
           card,
-          { opacity: 0, x: -30, scale: 0.98 },
+          { opacity: 0, filter: "blur(8px)", y: 20 },
           {
             opacity: 1,
-            x: 0,
-            scale: 1,
+            filter: "blur(0px)",
+            y: 0,
             duration: 0.65,
-            ease: "power3.out",
+            ease: "power2.out",
             scrollTrigger: {
               trigger: card,
               start: "top 85%",

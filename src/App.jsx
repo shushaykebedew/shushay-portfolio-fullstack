@@ -23,11 +23,10 @@ export default function App() {
 
   // Apply dark class to <html> immediately
   useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    const root = document.documentElement;
+    root.dataset.mode = theme;
+    root.dataset.theme = theme;
+    root.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
   // Persist theme in localStorage
@@ -58,11 +57,11 @@ export default function App() {
         <main id="main-content" className="flex-1 w-full pt-16 sm:pt-18 2xl:pt-22">
           <Hero />
           <About />
-          <Skills />
           <Experience />
-          <Certifications />
           <Projects />
+          <Skills />
           <Education />
+          <Certifications />
           <Contact />
         </main>
         <Footer />

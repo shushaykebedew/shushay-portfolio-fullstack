@@ -13,13 +13,20 @@ import {
   Copy,
   Check,
   Sparkles,
+  Send,
 } from "lucide-react";
+import { FaXTwitter } from "react-icons/fa6";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 
 const EMAIL = "shushaykebedew12@gmail.com";
 
 const socialLinks = [
+  {
+    icon: Send,
+    link: "https://t.me/shushay_kebedew",
+    label: "Telegram",
+  },
   {
     icon: Facebook,
     link: "https://www.facebook.com/shushay.kebedew",
@@ -31,10 +38,10 @@ const socialLinks = [
     label: "LinkedIn",
   },
   {
-    icon: Twitter,
-    link: "https://x.com/Shushay_Kebedew",
-    label: "X (Twitter)",
-  },
+  icon: FaXTwitter,
+  link: "https://x.com/Shushay_Kebedew",
+  label: "X",
+},
   {
     icon: Instagram,
     link: "https://www.instagram.com/shushay_kebedew",
@@ -84,7 +91,7 @@ export default function Footer() {
             </div>
 
             <p className="text-xs sm:text-sm 2xl:text-base text-slate-600 dark:text-slate-400 mb-6 max-w-sm 2xl:max-w-md leading-relaxed font-medium">
-              Full Stack Developer focused on building high-performance web
+              Full-Stack Developer focused on building high-performance web
               applications with modern interfaces and scalable architectures.
             </p>
 

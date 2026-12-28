@@ -17,14 +17,14 @@ export default function Certifications() {
         if (!card) return;
         gsap.fromTo(
           card,
-          { opacity: 0, y: 35, scale: 0.96 },
+          { opacity: 0, filter: "blur(8px)", y: 20 },
           {
             opacity: 1,
+            filter: "blur(0px)",
             y: 0,
-            scale: 1,
             duration: 0.65,
-            delay: (idx % 3) * 0.12,
-            ease: "power3.out",
+            delay: (idx % 3) * 0.1,
+            ease: "power2.out",
             scrollTrigger: {
               trigger: card,
               start: "top 85%",
@@ -104,7 +104,7 @@ export default function Certifications() {
                           href={link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-black text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors focus:outline-none"
+                          className="inline-flex items-center gap-1.5 text-xs font-black text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors cursor-pointer focus:outline-none"
                           aria-label={`View ${title} certificate`}
                         >
                           <span>Verify</span>

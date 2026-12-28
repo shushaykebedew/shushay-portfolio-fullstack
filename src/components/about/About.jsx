@@ -6,14 +6,14 @@ import { gsap } from "../../lib/gsap";
 import { certifications } from "../certifications/constants";
 
 const totalCertifications = certifications.reduce(
-  (acc, c) => acc + c.courses.length,
+  (acc, provider) => acc + provider.courses.length,
   0
-) || 10;
+);
 
 const STATS = [
   { label: "Years Experience", value: 2, suffix: "+", icon: Briefcase },
-  { label: "Projects Built", value: 20, suffix: "+", icon: Code },
-  { label: "Certifications", value: 10, suffix: "+", icon: Award },
+  { label: "Projects Delivered", value: 20, suffix: "+", icon: Code },
+  { label: "Courses & Credentials", value: totalCertifications, suffix: "+", icon: Award },
 ];
 
 export default function About() {
@@ -31,13 +31,13 @@ export default function About() {
       // Image & Left Column entrance
       gsap.fromTo(
         imageWrapperRef.current,
-        { opacity: 0, scale: 0.9, y: 30 },
+        { opacity: 0, filter: "blur(8px)", y: 20 },
         {
           opacity: 1,
-          scale: 1,
+          filter: "blur(0px)",
           y: 0,
-          duration: 0.8,
-          ease: "power3.out",
+          duration: 0.65,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: imageWrapperRef.current,
             start: "top 80%",
@@ -48,12 +48,13 @@ export default function About() {
       // Right Column Content Stagger
       gsap.fromTo(
         contentColRef.current.children,
-        { opacity: 0, y: 30 },
+        { opacity: 0, filter: "blur(8px)", y: 20 },
         {
           opacity: 1,
+          filter: "blur(0px)",
           y: 0,
           duration: 0.65,
-          stagger: 0.12,
+          stagger: 0.1,
           ease: "power2.out",
           scrollTrigger: {
             trigger: contentColRef.current,
@@ -112,7 +113,7 @@ export default function About() {
                 <div className="w-full h-full rounded-full overflow-hidden shadow-2xl bg-slate-100 dark:bg-slate-900 ring-4 ring-cyan-500/30">
                   <img
                     src={AboutImg}
-                    alt="Shushay Kebedew – Full Stack Developer"
+                    alt="Shushay Kebedew – Software Engineer"
                     className="w-full h-full object-cover grayscale-[10%] hover:grayscale-0 transition duration-500 group-hover:scale-105"
                     style={{ transform: "scale(1.15) translateY(-6%)" }}
                     loading="lazy"
@@ -127,7 +128,7 @@ export default function About() {
               <div className="absolute -bottom-2 -right-2 glass-card px-3.5 sm:px-4 py-2 rounded-2xl flex items-center gap-2 shadow-2xl border border-cyan-500/40 bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-white">
                 <Sparkles className="w-4 h-4 text-cyan-600 dark:text-cyan-400 animate-spin-slow flex-shrink-0" />
                 <span className="text-[11px] sm:text-xs font-black text-cyan-700 dark:text-cyan-300 whitespace-nowrap">
-                  Full Stack Engineer
+                  Software Engineer
                 </span>
               </div>
             </div>
@@ -165,17 +166,17 @@ export default function About() {
                 <strong className="text-slate-900 dark:text-white font-black text-cyan-700 dark:text-cyan-400">
                   Shushay Kebedew
                 </strong>
-                , a dedicated Full Stack Developer with deep expertise in crafting
-                modern, responsive, and scalable web applications. I specialize in
-                React, Next.js, Node.js, and database ecosystems, bringing ideas to
-                life with clean architecture and exceptional attention to detail.
+                , a Software Engineer with 2+ years of experience building and improving
+                web applications for local teams and international clients. I started
+                in frontend development at Metnee Systems and progressed into full-stack
+                work at Blih Marketing & Communications PLC. My work spans responsive
+                interfaces, REST APIs, and database-backed application features.
               </p>
 
               <p className="leading-relaxed text-xs sm:text-sm md:text-base 2xl:text-lg text-slate-600 dark:text-slate-400 font-medium">
-                My approach unites engineering precision with pragmatic business
-                thinking. I thrive in translating complex technical requirements
-                into frictionless digital products that are fast, accessible, and
-                maintainable.
+                I focus on practical engineering: translating requirements into maintainable code,
+                building reusable interfaces and dependable API integrations, and validating
+                features through testing before delivery.
               </p>
             </div>
 
@@ -188,9 +189,9 @@ export default function About() {
                 </h3>
                 <ul className="space-y-2.5 text-xs sm:text-sm 2xl:text-base font-bold text-slate-700 dark:text-slate-300">
                   {[
-                    "React & Next.js Ecosystem",
-                    "Pixel-Perfect Responsive UI/UX",
-                    "TypeScript & Modern State Management",
+                    "React & Next.js Development",
+                    "Responsive Interfaces & Reusable Components",
+                    "TypeScript & Application State Management",
                   ].map((skill, index) => (
                     <li key={index} className="flex items-center gap-2.5">
                       <CircleCheck className="w-4 h-4 text-cyan-600 dark:text-cyan-400 flex-shrink-0" aria-hidden="true" />
@@ -207,9 +208,9 @@ export default function About() {
                 </h3>
                 <ul className="space-y-2.5 text-xs sm:text-sm 2xl:text-base font-bold text-slate-700 dark:text-slate-300">
                   {[
-                    "Robust RESTful APIs & Microservices",
-                    "Database Modeling (MongoDB, SQL)",
-                    "Authentication, Network Security & Cloud Deployment",
+                    "Node.js & REST API Development",
+                    "Database Design (PostgreSQL, MongoDB)",
+                    "Authentication & Deployment Workflows",
                   ].map((skill, index) => (
                     <li key={index} className="flex items-center gap-2.5">
                       <CircleCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" aria-hidden="true" />
@@ -237,7 +238,7 @@ export default function About() {
                   <strong className="text-slate-900 dark:text-white block mb-0.5 font-black">
                     Agile Collaboration
                   </strong>
-                  Clear communication, code reviews, and end-to-end ownership.
+                  Clear communication, practical collaboration, and ownership through delivery.
                 </div>
               </div>
             </div>

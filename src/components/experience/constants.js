@@ -1,12 +1,12 @@
 export const experience = [
   {
     role: "Full-Stack Developer",
-    company: "Blih Marketing and Communications PLC",
+    company: "Blih Marketing & Communications PLC",
     year: "Jun 2026 - Present",
     details: [
-      "Develop and maintain production web applications across frontend and backend using React, Next.js, TypeScript, Node.js, and PostgreSQL.",
-      "Build responsive interfaces, reusable components, REST APIs, and database-backed application features.",
-      "Contribute across the delivery lifecycle, from requirements and implementation to testing, deployment, and maintenance.",
+      "Translate product requirements into implementation tasks and contribute across UI/UX, full-stack development, testing, and deployment.",
+      "Build and maintain responsive React and Next.js interfaces, reusable components, Node.js REST APIs, and PostgreSQL-backed application features.",
+      "Validate user flows and API behavior, troubleshoot defects, and support deployment and DevOps workflows.",
     ],
   },
   {
@@ -14,10 +14,10 @@ export const experience = [
     company: "Metnee Systems PLC",
     year: "Feb 2025 - Jun 2026",
     details: [
-      "Developed and delivered web applications for international clients, including projects for clients in South Korea.",
-      "Built pixel-perfect user interfaces from Figma designs with strong attention to detail, translating design specifications into responsive, consistent interfaces.",
-      "Developed reusable React and TypeScript components, integrated REST APIs with JWT authentication, and implemented application state using Redux Toolkit and Zustand.",
-      "Built and maintained multilingual interfaces supporting English and Korean across modern browsers and devices.",
+      "Developed frontend features for web applications serving international clients, including teams in South Korea.",
+      "Implemented responsive React and TypeScript interfaces from Figma designs and integrated them with REST APIs.",
+      "Built reusable components and application state flows, working with JWT-authenticated APIs and state management tools including Redux Toolkit and Zustand.",
+      "Contributed to multilingual interfaces supporting English and Korean across client projects.",
     ],
   },
   {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Globe, Github, Linkedin, FileText, ChevronDown, FolderKanban, Sparkles } from "lucide-react";
 import TypingCode from "./TypingCode";
 import GradientOrbs from "../ui/GradientOrbs";
@@ -32,8 +32,6 @@ const HERO_ORBS = [
 export default function Hero() {
   const sectionRef = useRef(null);
   const spotlightRef = useRef(null);
-  const [mousePos, setMousePos] = useState({ x: -999, y: -999 });
-  const [isHoveringSection, setIsHoveringSection] = useState(false);
 
   // Cursor spotlight tracking
   useEffect(() => {
@@ -42,10 +40,17 @@ export default function Hero() {
 
     const handleMove = (e) => {
       const rect = section.getBoundingClientRect();
-      setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+      if (!spotlightRef.current) return;
+      const x = e.clientX - rect.left - 275;
+      const y = e.clientY - rect.top - 275;
+      spotlightRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     };
-    const handleEnter = () => setIsHoveringSection(true);
-    const handleLeave = () => setIsHoveringSection(false);
+    const handleEnter = () => {
+      if (spotlightRef.current) spotlightRef.current.style.opacity = "1";
+    };
+    const handleLeave = () => {
+      if (spotlightRef.current) spotlightRef.current.style.opacity = "0";
+    };
 
     section.addEventListener("mousemove", handleMove, { passive: true });
     section.addEventListener("mouseenter", handleEnter);
@@ -67,7 +72,7 @@ export default function Hero() {
       {/* Cursor spotlight */}
       <div
         className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-500"
-        style={{ opacity: isHoveringSection ? 1 : 0 }}
+        style={{ opacity: 0 }}
         aria-hidden="true"
       >
         <div
@@ -76,11 +81,11 @@ export default function Hero() {
           style={{
             width: 550,
             height: 550,
-            left: mousePos.x - 275,
-            top: mousePos.y - 275,
+            left: 0,
+            top: 0,
             background:
               "radial-gradient(circle, rgba(6,182,212,0.12) 0%, rgba(16,185,129,0.05) 45%, transparent 70%)",
-            transition: "left 0.08s ease-out, top 0.08s ease-out",
+            transition: "transform 0.08s ease-out, opacity 0.5s ease",
           }}
         />
       </div>
@@ -103,26 +108,26 @@ export default function Hero() {
 
             <div className="glass-card inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4.5 2xl:px-5 py-1.5 2xl:py-2 text-[10px] sm:text-xs 2xl:text-sm font-extrabold tracking-wider text-cyan-700 dark:text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
               <Globe className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 flex-shrink-0" aria-hidden="true" />
-              <span>FRONTEND &amp; FULL STACK DEVELOPER</span>
+              <span>SOFTWARE ENGINEER</span>
             </div>
           </div>
 
           {/* Heading */}
           <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-6xl 2xl:text-7xl font-black mb-4 sm:mb-6 2xl:mb-8 leading-[1.1] tracking-tight text-slate-900 dark:text-white">
-            Hi,{" "}
+            Hi, I'm{" "}
             <span className="brand-gradient-text">Shushay</span>
           </h1>
 
           {/* Subtitle Tagline */}
           <div className="flex items-center gap-2 mb-4 text-cyan-700 dark:text-cyan-400 font-black text-sm sm:text-base 2xl:text-lg uppercase tracking-wider">
             <Sparkles className="w-4 h-4 text-cyan-600 dark:text-cyan-400 animate-pulse" />
-            <span>Full-Stack Web Development & Applied AI</span>
+            <span>Full-Stack Web Development</span>
           </div>
 
           {/* Description */}
           <p className="text-slate-700 dark:text-slate-300 mb-6 sm:mb-8 2xl:mb-10 max-w-xl 2xl:max-w-2xl text-sm sm:text-base lg:text-lg 2xl:text-xl font-medium leading-relaxed">
-            <strong className="text-slate-900 dark:text-white font-extrabold">Full Stack Engineer</strong>{" "}
-            building production-ready web applications across frontend and backend systems. I work with React, Next.js, TypeScript, Node.js, PostgreSQL, and Prisma, with additional experience applying machine learning to data-driven problems.
+            <strong className="text-slate-900 dark:text-white font-extrabold">Software Engineer</strong>{" "}
+            building production-ready web applications, from responsive interfaces to backend services. I specialize in React, Next.js, TypeScript, Node.js, PostgreSQL, and Prisma, with additional experience applying machine learning to data-driven problems.
           </p>
 
           {/* Tech stack badges */}
