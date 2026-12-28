@@ -56,7 +56,7 @@ export const projects = [
       "PostgreSQL",
       "Prisma",
     ],
-    demoUrl: "https://ethionomist.blihmarketing.com/",
+    demoUrl: "https://ethionomist.com/",
   },
   {
     title: "Ethio Real Estate Awards",
