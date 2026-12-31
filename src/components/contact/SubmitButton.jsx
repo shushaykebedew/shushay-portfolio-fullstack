@@ -9,7 +9,7 @@ export default function SubmitButton({ loading, disabled, onClick }) {
       className={`w-full inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black text-white shadow-lg transition-all duration-300 focus:outline-none ${
         loading || disabled
           ? "opacity-50 cursor-not-allowed bg-slate-800 border border-slate-700 text-slate-500"
-          : "cursor-pointer bg-gradient-to-r from-cyan-500 via-blue-600 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02]"
+          : "cursor-pointer bg-blue-600 hover:bg-blue-500 hover:scale-[1.02]"
       }`}
       aria-label={
         loading ? "Sending your message, please wait" : "Send message"

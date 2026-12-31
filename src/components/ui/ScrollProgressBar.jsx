@@ -19,9 +19,9 @@ export default function ScrollProgressBar() {
   return (
     <div className="fixed top-0 left-0 right-0 h-[3px] z-[9999] bg-transparent pointer-events-none">
       <motion.div
-        className="h-full origin-left rounded-r-full shadow-sm shadow-cyan-500/50"
+        className="h-full origin-left rounded-r-full"
         style={{
-          background: "linear-gradient(to right, #06b6d4, #3b82f6, #10b981)",
+          background: "#2563eb",
           transformOrigin: "0% 50%",
         }}
         animate={{ scaleX: progress / 100 }}

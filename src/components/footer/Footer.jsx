@@ -82,7 +82,7 @@ export default function Footer() {
           {/* Brand & Contact */}
           <div className="sm:col-span-2 lg:col-span-5">
             <div className="flex items-center gap-2.5 mb-4">
-              <span className="bg-gradient-to-r from-cyan-600 via-blue-600 to-emerald-600 text-white px-3 py-1 rounded-xl text-xs sm:text-sm font-black tracking-wide shadow-md shadow-cyan-500/20">
+              <span className="bg-blue-600 text-white px-3 py-1 rounded-xl text-xs sm:text-sm font-black tracking-wide">
                 SK
               </span>
               <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">

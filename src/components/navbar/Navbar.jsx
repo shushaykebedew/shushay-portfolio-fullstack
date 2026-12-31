@@ -214,7 +214,7 @@ export default function Navbar({ theme, setTheme }) {
           className="group font-bold flex items-center gap-2.5 cursor-pointer rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
           aria-label="Go to home section"
         >
-          <span className="relative flex h-9 w-9 2xl:h-10 2xl:w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-600 via-blue-600 to-emerald-600 text-xs 2xl:text-sm font-black tracking-wide text-white shadow-md shadow-cyan-500/20 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+          <span className="relative flex h-9 w-9 2xl:h-10 2xl:w-10 items-center justify-center rounded-xl bg-blue-600 text-xs 2xl:text-sm font-black tracking-wide text-white transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
             SK
           </span>
           <span className="inline text-[15px] sm:text-base 2xl:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white transition-colors group-hover:text-cyan-600 dark:group-hover:text-cyan-400">

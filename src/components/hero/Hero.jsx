@@ -1,104 +1,21 @@
-import { useEffect, useRef } from "react";
 import { Globe, Github, Linkedin, FileText, ChevronDown, FolderKanban, Sparkles } from "lucide-react";
 import TypingCode from "./TypingCode";
-import GradientOrbs from "../ui/GradientOrbs";
 
 const TECH_STACK = ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma"];
 
-const HERO_ORBS = [
-  {
-    color: "from-cyan-500/30 to-blue-600/20",
-    darkColor: "dark:from-cyan-500/20 dark:to-blue-600/10",
-    size: "w-[280px] xs:w-[360px] sm:w-[450px] lg:w-[550px] h-[280px] xs:h-[360px] sm:h-[450px] lg:h-[550px]",
-    position: "-top-20 -left-20 sm:-top-32 sm:-left-32",
-    delay: 0,
-  },
-  {
-    color: "from-emerald-500/25 to-teal-500/15",
-    darkColor: "dark:from-emerald-500/15 dark:to-teal-500/10",
-    size: "w-[260px] xs:w-[320px] sm:w-[400px] lg:w-[500px] h-[260px] xs:h-[320px] sm:h-[400px] lg:h-[500px]",
-    position: "-bottom-24 -right-16 sm:-bottom-48 sm:-right-24",
-    delay: 6,
-  },
-  {
-    color: "from-purple-500/20 to-cyan-500/10",
-    darkColor: "dark:from-purple-500/10 dark:to-cyan-500/5",
-    size: "w-[200px] sm:w-[300px] h-[200px] sm:h-[300px]",
-    position: "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
-    delay: 12,
-  },
-];
-
 export default function Hero() {
-  const sectionRef = useRef(null);
-  const spotlightRef = useRef(null);
-
-  // Cursor spotlight tracking
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const handleMove = (e) => {
-      const rect = section.getBoundingClientRect();
-      if (!spotlightRef.current) return;
-      const x = e.clientX - rect.left - 275;
-      const y = e.clientY - rect.top - 275;
-      spotlightRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    };
-    const handleEnter = () => {
-      if (spotlightRef.current) spotlightRef.current.style.opacity = "1";
-    };
-    const handleLeave = () => {
-      if (spotlightRef.current) spotlightRef.current.style.opacity = "0";
-    };
-
-    section.addEventListener("mousemove", handleMove, { passive: true });
-    section.addEventListener("mouseenter", handleEnter);
-    section.addEventListener("mouseleave", handleLeave);
-    return () => {
-      section.removeEventListener("mousemove", handleMove);
-      section.removeEventListener("mouseenter", handleEnter);
-      section.removeEventListener("mouseleave", handleLeave);
-    };
-  }, []);
-
   return (
     <section
       id="home"
-      ref={sectionRef}
       aria-label="Introduction"
       className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center scroll-mt-16 overflow-hidden py-12 sm:py-16 lg:py-24 2xl:py-32"
     >
-      {/* Cursor spotlight */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-500"
-        style={{ opacity: 0 }}
-        aria-hidden="true"
-      >
-        <div
-          ref={spotlightRef}
-          className="absolute rounded-full"
-          style={{
-            width: 550,
-            height: 550,
-            left: 0,
-            top: 0,
-            background:
-              "radial-gradient(circle, rgba(6,182,212,0.12) 0%, rgba(16,185,129,0.05) 45%, transparent 70%)",
-            transition: "transform 0.08s ease-out, opacity 0.5s ease",
-          }}
-        />
-      </div>
-
-      {/* Background orbs */}
-      <GradientOrbs orbs={HERO_ORBS} />
-
       <div className="relative z-10 max-w-7xl 2xl:max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-8 grid lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-16 2xl:gap-20 items-center w-full">
         {/* Left Column */}
         <div className="lg:col-span-7 2xl:col-span-7 flex flex-col justify-center">
           {/* Status badges */}
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 2xl:gap-4 mb-6 sm:mb-8 2xl:mb-10">
-            <div className="glass-card inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4.5 2xl:px-5 py-1.5 2xl:py-2 text-[10px] sm:text-xs 2xl:text-sm font-extrabold tracking-wider text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 shadow-md shadow-emerald-500/10">
+            <div className="glass-card inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4.5 2xl:px-5 py-1.5 2xl:py-2 text-[10px] sm:text-xs 2xl:text-sm font-extrabold tracking-wider text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
               <span className="relative flex h-2.5 w-2.5 flex-shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
@@ -106,7 +23,7 @@ export default function Hero() {
               <span>AVAILABLE FOR WORK</span>
             </div>
 
-            <div className="glass-card inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4.5 2xl:px-5 py-1.5 2xl:py-2 text-[10px] sm:text-xs 2xl:text-sm font-extrabold tracking-wider text-cyan-700 dark:text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
+            <div className="glass-card inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4.5 2xl:px-5 py-1.5 2xl:py-2 text-[10px] sm:text-xs 2xl:text-sm font-extrabold tracking-wider text-cyan-700 dark:text-cyan-400 border border-cyan-500/30">
               <Globe className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 flex-shrink-0" aria-hidden="true" />
               <span>SOFTWARE ENGINEER</span>
             </div>
@@ -147,12 +64,8 @@ export default function Hero() {
             {/* Primary CTA */}
             <a
               href="#projects"
-              className="group/btn relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 2xl:px-8 2xl:py-4 rounded-2xl font-extrabold text-xs sm:text-sm 2xl:text-base bg-gradient-to-r from-cyan-600 via-blue-600 to-emerald-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 hover:scale-105 focus:outline-none overflow-hidden text-center"
+              className="group/btn relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 2xl:px-8 2xl:py-4 rounded-2xl font-extrabold text-xs sm:text-sm 2xl:text-base bg-blue-600 text-white transition-all duration-300 hover:bg-blue-500 hover:scale-105 focus:outline-none overflow-hidden text-center"
             >
-              <span
-                className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none"
-                aria-hidden="true"
-              />
               <FolderKanban className="relative z-10 w-4 h-4 2xl:w-5 2xl:h-5 flex-shrink-0" aria-hidden="true" />
               <span className="relative z-10">View Featured Work</span>
             </a>
@@ -182,7 +95,6 @@ export default function Hero() {
 
         {/* Right Column — Code Terminal */}
         <div className="lg:col-span-5 relative w-full mt-4 lg:mt-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/25 to-emerald-500/25 dark:from-cyan-500/15 dark:to-emerald-500/15 rounded-3xl blur-2xl sm:blur-3xl animate-glow-pulse pointer-events-none" />
           <div className="relative glass-card-strong rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 glow-hover w-full overflow-hidden border border-slate-200 dark:border-cyan-500/20 shadow-2xl bg-slate-950 dark:bg-slate-950 text-slate-100">
             {/* Terminal header */}
             <div className="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-800">

@@ -76,7 +76,7 @@ export default function Experience() {
           {/* GSAP Scroll-Triggered Animated Fill Line */}
           <div
             ref={lineRef}
-            className="absolute left-2 xs:left-2.5 sm:left-3 2xl:left-4 top-4 bottom-4 w-1 bg-gradient-to-b from-cyan-500 via-blue-600 to-emerald-500 rounded-full shadow-md shadow-cyan-500/50"
+            className="absolute left-2 xs:left-2.5 sm:left-3 2xl:left-4 top-4 bottom-4 w-1 bg-blue-600 rounded-full"
           />
 
           {experience.map(({ role, company, year, details }, index) => (
@@ -86,7 +86,7 @@ export default function Experience() {
               className="relative group"
             >
               {/* Timeline Indicator Node */}
-              <div className="absolute -left-[29px] xs:-left-[31px] sm:-left-[37px] 2xl:-left-[47px] top-6 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white dark:bg-slate-950 border-2 border-cyan-500 shadow-lg shadow-cyan-500/30 group-hover:scale-125 group-hover:border-emerald-500 transition-all duration-300 flex items-center justify-center z-10">
+              <div className="absolute -left-[29px] xs:-left-[31px] sm:-left-[37px] 2xl:-left-[47px] top-6 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white dark:bg-slate-950 border-2 border-cyan-500 group-hover:scale-125 group-hover:border-emerald-500 transition-all duration-300 flex items-center justify-center z-10">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-600 dark:bg-cyan-400 group-hover:bg-emerald-500" />
               </div>
 

@@ -47,14 +47,14 @@ export default function Projects() {
                 aria-selected={isActive}
                 className={`relative flex items-center gap-2 text-xs sm:text-sm 2xl:text-base font-extrabold px-4 sm:px-5.5 2xl:px-6 py-2.5 2xl:py-3 rounded-full transition-all duration-300 cursor-pointer ${
                   isActive
-                    ? "text-white shadow-lg shadow-cyan-500/25"
+                    ? "text-white"
                     : "glass-card text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeProjCategoryBg"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-600 via-blue-600 to-emerald-600"
+                    className="absolute inset-0 rounded-full bg-blue-600"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}

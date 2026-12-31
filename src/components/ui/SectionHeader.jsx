@@ -84,7 +84,7 @@ export default function SectionHeader({ subtitle, title, description, align = "c
         {title}
       </h2>
 
-      {/* Glowing Divider Line */}
+      {/* Divider Line */}
       <div
         ref={lineRef}
         className="h-0.5 w-12 rounded-full bg-blue-600 dark:bg-blue-400 my-4"

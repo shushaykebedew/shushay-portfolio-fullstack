@@ -1,6 +1,7 @@
-import { MapPin, Phone, Mail, Copy, Check } from "lucide-react";
+import { MapPin, Phone, Mail, Copy, Check, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
+import ContactMap from "./ContactMap";
 
 const EMAIL = "shushaykebedew12@gmail.com";
 
@@ -106,16 +107,15 @@ export default function ContactInfo({ cardVariants }) {
         </div>
 
         {/* Map */}
-        <div className="relative w-full aspect-[16/9] min-h-[160px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-inner mt-5">
-          <iframe
-            title="Map of Addis Ababa, Ethiopia"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=38.70%2C8.95%2C38.80%2C9.05&layer=mapnik&marker=9.03%2C38.74"
-            allowFullScreen
-            loading="lazy"
-            className="absolute top-0 left-0 w-full h-full border-0 opacity-85 hover:opacity-100 transition-opacity"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
+        <ContactMap />
+        <a
+          href="https://www.openstreetmap.org/?mlat=9.03&mlon=38.74#map=13/9.03/38.74"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300"
+        >
+          View larger map <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
       </div>
     </motion.div>
   );

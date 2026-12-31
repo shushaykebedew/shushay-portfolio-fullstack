@@ -106,9 +106,6 @@ export default function About() {
           {/* Image & Stats Column */}
           <div className="lg:col-span-5 2xl:col-span-5 flex flex-col items-center justify-center">
             <div ref={imageWrapperRef} className="relative group">
-              {/* Animated decorative gradient glow backdrop */}
-              <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-600 to-emerald-500 opacity-30 dark:opacity-50 blur-xl group-hover:opacity-75 transition duration-700 animate-glow-pulse" />
-
               <div className="relative w-52 h-52 xs:w-60 xs:h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 2xl:w-96 2xl:h-96 rounded-full p-2 sm:p-2.5 2xl:p-3 glass-card-strong flex items-center justify-center border-2 border-cyan-500/30">
                 <div className="w-full h-full rounded-full overflow-hidden shadow-2xl bg-slate-100 dark:bg-slate-900 ring-4 ring-cyan-500/30">
                   <img
@@ -184,7 +181,7 @@ export default function About() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 2xl:gap-6 pt-1">
               <div className="glass-card p-4.5 sm:p-6 2xl:p-7 rounded-2xl 2xl:rounded-3xl glow-hover border border-slate-200 dark:border-cyan-500/20">
                 <h3 className="font-black mb-3 text-sm sm:text-base 2xl:text-lg text-cyan-700 dark:text-cyan-400 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-cyan-500 shadow-sm shadow-cyan-400/50" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-cyan-500" />
                   Frontend Architecture
                 </h3>
                 <ul className="space-y-2.5 text-xs sm:text-sm 2xl:text-base font-bold text-slate-700 dark:text-slate-300">
@@ -203,7 +200,7 @@ export default function About() {
 
               <div className="glass-card p-4.5 sm:p-6 2xl:p-7 rounded-2xl 2xl:rounded-3xl glow-hover border border-slate-200 dark:border-emerald-500/20">
                 <h3 className="font-black mb-3 text-sm sm:text-base 2xl:text-lg text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-400/50" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                   Backend & Cloud Data
                 </h3>
                 <ul className="space-y-2.5 text-xs sm:text-sm 2xl:text-base font-bold text-slate-700 dark:text-slate-300">

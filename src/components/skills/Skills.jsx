@@ -41,7 +41,7 @@ export default function Skills() {
                 tabIndex={isActive ? 0 : -1}
                 className={`inline-flex items-center gap-2 text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-full border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 ${
                   isActive
-                    ? "bg-gradient-to-r from-cyan-600 via-blue-600 to-emerald-600 text-white border-transparent shadow-lg shadow-cyan-500/20"
+                    ? "bg-blue-600 text-white border-transparent"
                     : "glass-card text-slate-700 dark:text-slate-300 border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500/50"
                 }`}
               >
@@ -67,9 +67,8 @@ export default function Skills() {
             transition={{ duration: 0.22 }}
             className="relative glass-card p-5 sm:p-7 md:p-9 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-xl overflow-hidden"
           >
-            <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
             <div className="relative z-10 flex items-center gap-4 mb-6">
-              <div className="p-3 rounded-2xl bg-gradient-to-br from-cyan-600 to-blue-600 text-white shadow-lg">
+              <div className="p-3 rounded-2xl bg-blue-600 text-white">
                 <Icon className="w-6 h-6" aria-hidden="true" />
               </div>
               <div>

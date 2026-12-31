@@ -11,7 +11,7 @@ export default function LoadingScreen() {
         {/* Outer rotating ring */}
         <motion.div
           className="absolute w-24 h-24 sm:w-32 sm:h-32 rounded-full border-t-2 border-r-2 border-transparent"
-          style={{ borderTopColor: "#06b6d4", borderRightColor: "#10b981" }}
+          style={{ borderTopColor: "#2563eb", borderRightColor: "#2563eb" }}
           animate={{ rotate: 360 }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
         />
@@ -19,16 +19,9 @@ export default function LoadingScreen() {
         {/* Inner rotating ring */}
         <motion.div
           className="absolute w-16 h-16 sm:w-20 sm:h-20 rounded-full border-b-2 border-l-2 border-transparent"
-          style={{ borderBottomColor: "#3b82f6", borderLeftColor: "#06b6d4" }}
+          style={{ borderBottomColor: "#2563eb", borderLeftColor: "#2563eb" }}
           animate={{ rotate: -360 }}
           transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-        />
-
-        {/* Glowing backdrop */}
-        <motion.div
-          className="absolute w-14 h-14 bg-cyan-500/25 blur-xl rounded-full"
-          animate={{ scale: [1, 1.8, 1], opacity: [0.3, 0.8, 0.3] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         />
 
         {/* Center Text */}

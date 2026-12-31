@@ -266,7 +266,7 @@ export default function TypingCode() {
                     key={i}
                     className={`inline-block h-1.5 rounded-full transition-all duration-300 ${
                       i === snippetIdx
-                        ? "w-5 bg-cyan-400 shadow-sm shadow-cyan-400/50"
+                        ? "w-5 bg-cyan-400"
                         : "w-1.5 bg-slate-700"
                     }`}
                   />
@@ -286,7 +286,7 @@ export default function TypingCode() {
                 <div key={i} className={line.indent ? "pl-3 sm:pl-5 md:pl-6 2xl:pl-8" : ""}>
                   {renderTypedSegments(line.segments, count)}
                   {showCursor && (
-                    <span className="inline-block align-middle w-[2px] 2xl:w-[3px] h-3.5 sm:h-4 2xl:h-5 ml-0.5 bg-cyan-400 animate-pulse shadow-sm shadow-cyan-400" />
+                    <span className="inline-block align-middle w-[2px] 2xl:w-[3px] h-3.5 sm:h-4 2xl:h-5 ml-0.5 bg-cyan-400 animate-pulse" />
                   )}
                   {showPing && (
                     <span className="inline-block align-middle ml-2 animate-ping h-1.5 sm:h-2 2xl:h-2.5 w-1.5 sm:w-2 2xl:w-2.5 rounded-full bg-emerald-400" />

@@ -120,8 +120,6 @@ export default function ProjectCard({
           />
         )}
 
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-300 pointer-events-none" />
       </div>
 
       {/* Content Container */}
@@ -162,7 +160,7 @@ export default function ProjectCard({
                   href={demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-600 via-blue-600 to-emerald-600 text-white shadow-md shadow-cyan-500/20 hover:shadow-cyan-500/35 transition-all duration-300 hover:scale-105 focus:outline-none flex-1 sm:flex-initial text-center"
+                  className="inline-flex items-center justify-center gap-2 px-4.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white transition-all duration-300 hover:scale-105 focus:outline-none flex-1 sm:flex-initial text-center"
                   aria-label={`View live demo for ${title}`}
                 >
                   <ExternalLink className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
