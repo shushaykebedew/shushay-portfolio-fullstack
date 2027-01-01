@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Menu,
   X,
@@ -28,40 +28,16 @@ const links = [
 ];
 
 const drawerVariants = {
-  hidden: { opacity: 0, y: -10 },
+  hidden: { opacity: 0, x: "100%" },
   visible: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.25, ease: [0.4, 0, 0.2, 1] },
-  },
-  exit: {
-    opacity: 0,
-    y: -10,
-    transition: { duration: 0.2, ease: [0.4, 0, 1, 1] },
-  },
-};
-
-const linksListVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.05, delayChildren: 0.1 },
-  },
-  exit: {
-    transition: { staggerChildren: 0.02, staggerDirection: -1 },
-  },
-};
-
-const linkItemVariants = {
-  hidden: { x: 36, opacity: 0 },
-  visible: {
     x: 0,
-    opacity: 1,
-    transition: { duration: 0.32, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
-    x: 16,
     opacity: 0,
-    transition: { duration: 0.14, ease: "easeIn" },
+    x: "100%",
+    transition: { duration: 0.32, ease: [0.4, 0, 1, 1] },
   },
 };
 
@@ -87,10 +63,29 @@ const menuIconVariants = {
   },
 };
 
+const reducedDrawerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.01 } },
+  exit: { opacity: 0, transition: { duration: 0.01 } },
+};
+
+const reducedBackdropVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.01 } },
+  exit: { opacity: 0, transition: { duration: 0.01 } },
+};
+
+const reducedMenuIconVariants = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition: { duration: 0.01 } },
+  exit: { opacity: 0, transition: { duration: 0.01 } },
+};
+
 export default function Navbar({ theme, setTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const toggleTheme = (button) => {
     const root = document.documentElement;
@@ -285,6 +280,7 @@ export default function Navbar({ theme, setTheme }) {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-controls="mobile-navigation"
             className="relative rounded-xl border border-slate-200/80 bg-white/80 p-2.5 text-slate-800 shadow-sm transition-colors dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-200"
           >
             <span className="relative block w-5 h-5">
@@ -292,7 +288,7 @@ export default function Navbar({ theme, setTheme }) {
                 {menuOpen ? (
                   <motion.span
                     key="close"
-                    variants={menuIconVariants}
+                    variants={shouldReduceMotion ? reducedMenuIconVariants : menuIconVariants}
                     initial="initial"
                     animate="animate"
                     exit="exit"
@@ -303,7 +299,7 @@ export default function Navbar({ theme, setTheme }) {
                 ) : (
                   <motion.span
                     key="open"
-                    variants={menuIconVariants}
+                    variants={shouldReduceMotion ? reducedMenuIconVariants : menuIconVariants}
                     initial="initial"
                     animate="animate"
                     exit="exit"
@@ -324,7 +320,7 @@ export default function Navbar({ theme, setTheme }) {
           <>
             <motion.div
               key="drawer-backdrop"
-              variants={backdropVariants}
+              variants={shouldReduceMotion ? reducedBackdropVariants : backdropVariants}
               initial="hidden"
               animate="visible"
               exit="exit"
@@ -335,26 +331,22 @@ export default function Navbar({ theme, setTheme }) {
 
             <motion.aside
               key="drawer-panel"
-              variants={drawerVariants}
+              variants={shouldReduceMotion ? reducedDrawerVariants : drawerVariants}
               initial="hidden"
               animate="visible"
               exit="exit"
               className="lg:hidden fixed inset-x-0 top-[4.5rem] bottom-0 h-[calc(100dvh-4.5rem)] z-50 flex flex-col justify-between overflow-y-auto border-t border-slate-200/60 bg-white/95 p-5 text-slate-900 shadow-2xl backdrop-blur-2xl dark:border-slate-800/60 dark:bg-slate-950/95 dark:text-white sm:p-8"
+              id="mobile-navigation"
               aria-label="Mobile Navigation"
             >
               {/* Navigation Links */}
-              <motion.div
-                variants={linksListVariants}
-                initial="hidden"
-                animate="visible"
-                exit="exit"
+              <div
                 className="my-auto flex flex-col gap-2.5 py-6"
               >
                 {links.map(({ label, id, icon: Icon }) => (
                   <motion.a
                     key={id}
                     href={`#${id}`}
-                    variants={linkItemVariants}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setMenuOpen(false)}
                     className={`flex items-center gap-3.5 px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer ${
@@ -367,7 +359,7 @@ export default function Navbar({ theme, setTheme }) {
                     <span className="text-sm font-extrabold">{label}</span>
                   </motion.a>
                 ))}
-              </motion.div>
+              </div>
 
               {/* Footer */}
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
