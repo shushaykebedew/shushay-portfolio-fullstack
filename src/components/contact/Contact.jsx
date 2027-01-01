@@ -11,7 +11,7 @@ export default function Contact() {
           subtitle="Get In Touch"
           title={
             <>
-              Let's Build Something <span className="brand-gradient-text">Great</span>
+              Let's Build Something <span className="brand-text">Great</span>
             </>
           }
           description="Ready to bring your ideas to life? I'm available for full-stack engineering roles, freelance builds, consulting, and ambitious collaborations."

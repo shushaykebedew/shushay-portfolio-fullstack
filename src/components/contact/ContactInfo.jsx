@@ -1,7 +1,6 @@
-import { MapPin, Phone, Mail, Copy, Check, ArrowUpRight } from "lucide-react";
+import { MapPin, Phone, Mail, Copy, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
-import ContactMap from "./ContactMap";
 
 const EMAIL = "shushaykebedew12@gmail.com";
 
@@ -16,7 +15,7 @@ export default function ContactInfo({ cardVariants }) {
       viewport={{ once: true, amount: 0.08 }}
       className="h-full"
     >
-      <div className="glass-card p-5 sm:p-6 rounded-3xl 2xl:rounded-4xl glow-hover h-full flex flex-col justify-between border border-slate-200 dark:border-cyan-500/20">
+      <div className="glass-card p-5 sm:p-6 rounded-3xl 2xl:rounded-4xl h-full flex flex-col justify-between border border-slate-200 dark:border-cyan-500/20">
         {/* Contact Details */}
         <div>
           <h3 className="text-lg sm:text-xl 2xl:text-2xl font-black mb-5 sm:mb-6 text-slate-900 dark:text-white">
@@ -107,9 +106,19 @@ export default function ContactInfo({ cardVariants }) {
         </div>
 
         {/* Map */}
-        <ContactMap />
+        <div className="relative mt-5 aspect-[16/9] min-h-[160px] w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-inner">
+          <iframe
+            title="Map of Addis Ababa, Ethiopia"
+            src="https://maps.google.com/maps?q=Addis%20Ababa%2C%20Ethiopia&t=&z=12&ie=UTF8&iwloc=&output=embed"
+            allowFullScreen
+            loading="lazy"
+            className="absolute left-0 top-0 h-full w-full border-0 opacity-85 transition-opacity hover:opacity-100"
+            style={{ width: "100%", height: "100%" }}
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
         <a
-          href="https://www.openstreetmap.org/?mlat=9.03&mlon=38.74#map=13/9.03/38.74"
+          href="https://maps.google.com/maps?q=Addis%20Ababa%2C%20Ethiopia"
           target="_blank"
           rel="noopener noreferrer"
           className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300"

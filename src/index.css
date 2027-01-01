@@ -2,19 +2,16 @@
 @variant dark (&:where(.dark, .dark *));
 
 /* ============================================================
-   DESIGN SYSTEM — "Cyber Obsidian & Emerald Aura"
+   DESIGN SYSTEM
    ============================================================ */
 
 /* ---------- Custom Properties ---------- */
 :root {
-  /* Brand palette: Cyber Teal, Azure Blue, Emerald Spark & Purple Glow */
+  /* Brand palette */
   --brand-primary: #06b6d4;
   --brand-secondary: #3b82f6;
   --brand-accent: #10b981;
   --brand-purple: #8b5cf6;
-  --brand-gradient: #2563eb;
-  --brand-gradient-vivid: #2563eb;
-  --brand-gradient-glow: #2563eb;
 
   /* Light theme */
   --bg-primary: #f8fafc;
@@ -30,7 +27,6 @@
   --glass-bg-strong: rgba(255, 255, 255, 0.95);
   --card-shadow: 0 8px 30px -6px rgba(15, 23, 42, 0.06);
   --card-shadow-hover: var(--card-shadow);
-  --glow-color: transparent;
   --noise-opacity: 0.02;
 }
 
@@ -49,7 +45,6 @@ html.dark {
   --glass-bg-strong: rgba(11, 17, 32, 0.9);
   --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
   --card-shadow-hover: var(--card-shadow);
-  --glow-color: transparent;
   --noise-opacity: 0.03;
 }
 
@@ -155,51 +150,9 @@ html.dark .glass-card:hover {
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ---------- Gradient Utilities ---------- */
-.brand-gradient {
-  background: var(--brand-gradient);
-}
-
-.brand-gradient-text {
+/* ---------- Brand text ---------- */
+.brand-text {
   color: var(--brand-primary);
-}
-
-.brand-gradient-vivid-text {
-  color: var(--brand-primary);
-}
-
-/* ---------- Glow Effects ---------- */
-.glow-hover {
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.glow-hover:hover {
-  box-shadow: none;
-}
-
-/* ---------- Glowing Border Helper ---------- */
-.glow-border {
-  position: relative;
-}
-
-.glow-border::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: var(--brand-primary);
-  -webkit-mask: none;
-  mask: none;
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.glow-border:hover::before {
-  opacity: 0;
 }
 
 /* ---------- Section Responsive Spacing ---------- */
@@ -335,10 +288,6 @@ iframe {
   animation: float-slow 18s ease-in-out infinite;
 }
 
-.animate-glow-pulse {
-  animation: none;
-}
-
 .animate-scroll-hint {
   animation: scroll-hint 2s ease-in-out infinite;
 }
@@ -385,9 +334,6 @@ iframe {
   --brand-secondary: #3b82f6;
   --brand-accent: #0f766e;
   --brand-purple: #64748b;
-  --brand-gradient: #2563eb;
-  --brand-gradient-vivid: #2563eb;
-  --brand-gradient-glow: #2563eb;
   --glass-bg: rgba(255, 255, 255, 0.88);
   --glass-border: rgba(148, 163, 184, 0.24);
   --card-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.22);
@@ -429,23 +375,8 @@ h1, h2, h3, h4, h5, h6 {
 html.dark .glass-card:hover {
   border-color: rgba(96, 165, 250, 0.38);
 }
-.brand-gradient,
-.brand-gradient-text,
-.brand-gradient-vivid-text {
-  background-image: none;
-  background-color: #2563eb;
-}
-.brand-gradient-text,
-.brand-gradient-vivid-text {
-  background-color: transparent;
+.brand-text {
   color: #2563eb;
-  -webkit-text-fill-color: currentColor;
-}
-.glow-hover:hover {
-  box-shadow: none;
-}
-.glow-border::before {
-  display: none;
 }
 section.section-padding {
   scroll-margin-top: 5rem;

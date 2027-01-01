@@ -15,7 +15,7 @@ export default function Skills() {
           subtitle="Technical Skills"
           title={
             <>
-              Tools & <span className="brand-gradient-text">Technologies</span>
+              Tools & <span className="brand-text">Technologies</span>
             </>
           }
           description="The technologies and tools I use to design, build, test, and ship production web applications and data-driven solutions."

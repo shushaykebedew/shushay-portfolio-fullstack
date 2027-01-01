@@ -97,7 +97,7 @@ export default function About() {
           subtitle="About Me"
           title={
             <>
-              Who I <span className="brand-gradient-text">Am</span>
+              Who I <span className="brand-text">Am</span>
             </>
           }
         />
@@ -137,7 +137,7 @@ export default function About() {
                 return (
                   <div
                     key={stat.label}
-                    className="glass-card p-3 sm:p-4 2xl:p-6 rounded-2xl sm:rounded-3xl text-center flex flex-col items-center justify-center glow-hover border border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500 transition-all duration-300 hover:-translate-y-1"
+                    className="glass-card p-3 sm:p-4 2xl:p-6 rounded-2xl sm:rounded-3xl text-center flex flex-col items-center justify-center border border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500 transition-all duration-300 hover:-translate-y-1"
                   >
                     <Icon className="w-4 h-4 sm:w-5 sm:h-5 2xl:w-6 2xl:h-6 text-cyan-600 dark:text-cyan-400 mb-1.5" />
                     <span
@@ -179,7 +179,7 @@ export default function About() {
 
             {/* Expertise Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 2xl:gap-6 pt-1">
-              <div className="glass-card p-4.5 sm:p-6 2xl:p-7 rounded-2xl 2xl:rounded-3xl glow-hover border border-slate-200 dark:border-cyan-500/20">
+              <div className="glass-card p-4.5 sm:p-6 2xl:p-7 rounded-2xl 2xl:rounded-3xl border border-slate-200 dark:border-cyan-500/20">
                 <h3 className="font-black mb-3 text-sm sm:text-base 2xl:text-lg text-cyan-700 dark:text-cyan-400 flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-cyan-500" />
                   Frontend Architecture
@@ -198,7 +198,7 @@ export default function About() {
                 </ul>
               </div>
 
-              <div className="glass-card p-4.5 sm:p-6 2xl:p-7 rounded-2xl 2xl:rounded-3xl glow-hover border border-slate-200 dark:border-emerald-500/20">
+              <div className="glass-card p-4.5 sm:p-6 2xl:p-7 rounded-2xl 2xl:rounded-3xl border border-slate-200 dark:border-emerald-500/20">
                 <h3 className="font-black mb-3 text-sm sm:text-base 2xl:text-lg text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                   Backend & Cloud Data

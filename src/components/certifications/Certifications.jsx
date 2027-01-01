@@ -44,7 +44,7 @@ export default function Certifications() {
           subtitle="Certifications"
           title={
             <>
-              Continuous <span className="brand-gradient-text">Learning</span>
+              Continuous <span className="brand-text">Learning</span>
             </>
           }
           description="Verified credentials in AI, machine learning, cybersecurity, networking, mobile development, and software fundamentals."
@@ -56,7 +56,7 @@ export default function Certifications() {
             <div
               key={provider}
               ref={(el) => (cardsRef.current[index] = el)}
-              className="glass-card p-5 sm:p-6 lg:p-7 rounded-3xl 2xl:rounded-4xl glow-hover flex flex-col h-full border border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1.5"
+              className="glass-card p-5 sm:p-6 lg:p-7 rounded-3xl 2xl:rounded-4xl flex flex-col h-full border border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1.5"
             >
               {/* Provider Header */}
               <div className="flex items-center gap-3.5 2xl:gap-4 mb-5 pb-4 border-b border-slate-200 dark:border-slate-800">

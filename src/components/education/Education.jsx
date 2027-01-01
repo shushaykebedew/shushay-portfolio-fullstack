@@ -50,7 +50,7 @@ export default function Education() {
           subtitle="Education"
           title={
             <>
-              Academic <span className="brand-gradient-text">Background</span>
+              Academic <span className="brand-text">Background</span>
             </>
           }
           description="BSc in Information Technology, supported by strong academic results and a national exit-exam score of 90/100."
@@ -62,7 +62,7 @@ export default function Education() {
             <div
               key={degree}
               ref={(el) => (cardsRef.current[index] = el)}
-              className="glass-card p-6 sm:p-8 rounded-3xl 2xl:rounded-4xl glow-hover flex flex-col justify-between border border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1.5"
+              className="glass-card p-6 sm:p-8 rounded-3xl 2xl:rounded-4xl flex flex-col justify-between border border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1.5"
             >
               <div>
                 {/* Degree and institution */}

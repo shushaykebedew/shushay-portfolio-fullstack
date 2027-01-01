@@ -107,7 +107,7 @@ export default function ContactForm({ cardVariants }) {
       viewport={{ once: true, amount: 0.08 }}
       className="h-full"
     >
-      <div className="glass-card p-6 sm:p-8 2xl:p-10 rounded-3xl 2xl:rounded-4xl glow-hover h-full flex flex-col justify-between border border-slate-200 dark:border-cyan-500/20">
+      <div className="glass-card p-6 sm:p-8 2xl:p-10 rounded-3xl 2xl:rounded-4xl h-full flex flex-col justify-between border border-slate-200 dark:border-cyan-500/20">
         <div>
           <h3 className="text-xl sm:text-2xl 2xl:text-3xl font-black mb-6 sm:mb-8 text-slate-900 dark:text-white">
             Send a Message

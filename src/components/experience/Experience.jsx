@@ -62,7 +62,7 @@ export default function Experience() {
           subtitle="Experience"
           title={
             <>
-              Professional <span className="brand-gradient-text">Journey</span>
+              Professional <span className="brand-text">Journey</span>
             </>
           }
           description="My career timeline delivering impactful solutions in fast-paced software engineering roles."
@@ -91,7 +91,7 @@ export default function Experience() {
               </div>
 
               {/* Experience Card */}
-              <div className="glass-card p-5 sm:p-7 md:p-8 2xl:p-10 rounded-3xl 2xl:rounded-4xl glow-hover relative overflow-hidden border border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300">
+              <div className="glass-card p-5 sm:p-7 md:p-8 2xl:p-10 rounded-3xl 2xl:rounded-4xl relative overflow-hidden border border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300">
                 {/* Header */}
                 <div className="flex items-start gap-4 sm:gap-5 mb-5 sm:mb-6 pb-4 sm:pb-6 border-b border-slate-200 dark:border-slate-800">
                   <div className="w-11 h-11 sm:w-13 sm:h-13 2xl:w-15 2xl:h-15 rounded-2xl flex items-center justify-center flex-shrink-0 bg-cyan-500/10 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 shadow-md">

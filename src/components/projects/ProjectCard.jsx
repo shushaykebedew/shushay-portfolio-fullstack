@@ -37,7 +37,7 @@ export default function ProjectCard({
 
   return (
     <motion.article
-      className={`group relative glass-card rounded-3xl overflow-hidden flex flex-col h-full glow-hover border border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 ${
+      className={`group relative glass-card rounded-3xl overflow-hidden flex flex-col h-full border border-slate-200 dark:border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 ${
         isFeatured ? "md:col-span-2 lg:grid lg:grid-cols-12 lg:gap-6 items-stretch" : ""
       }`}
       initial={

@@ -26,7 +26,7 @@ export default function LoadingScreen() {
 
         {/* Center Text */}
         <motion.span
-          className="relative text-2xl sm:text-3xl font-black brand-gradient-text tracking-wider z-10"
+          className="relative text-2xl sm:text-3xl font-black brand-text tracking-wider z-10"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}

@@ -19,7 +19,7 @@ export default function Projects() {
           subtitle="My Projects"
           title={
             <>
-              Featured <span className="brand-gradient-text">Works</span>
+              Featured <span className="brand-text">Works</span>
             </>
           }
           description="Selected web applications and data-driven products, highlighting my contributions across frontend engineering, backend development, and applied machine learning."

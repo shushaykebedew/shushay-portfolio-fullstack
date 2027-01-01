@@ -202,7 +202,7 @@ export default function Navbar({ theme, setTheme }) {
         menuOpen
           ? "bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-b border-slate-200 dark:border-slate-800 shadow-md"
           : scrolled
-          ? "bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl shadow-xl shadow-cyan-950/5 dark:shadow-black/30 border-b border-slate-200/80 dark:border-cyan-500/20"
+          ? "bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl shadow-xl dark:shadow-black/30 border-b border-slate-200/80 dark:border-cyan-500/20"
           : "bg-white/70 dark:bg-slate-950/40 backdrop-blur-xl border-b border-slate-200/40 dark:border-slate-800/30"
       }`}
     >
@@ -250,7 +250,7 @@ export default function Navbar({ theme, setTheme }) {
               {activeSection === id && (
                 <motion.span
                   layoutId="activeNavBg"
-                  className="absolute inset-0 rounded-xl border border-cyan-500/25 bg-white shadow-sm shadow-cyan-950/5 dark:bg-slate-800/90 dark:border-cyan-400/20"
+                  className="absolute inset-0 rounded-xl border border-cyan-500/25 bg-white shadow-sm dark:bg-slate-800/90 dark:border-cyan-400/20"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
                 />
               )}
